@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadam Math</title>
+<meta name="claude:search" content="Qadam Math, a free step-by-step learning site for 9th grade algebra and geometry in English, Russian and Kazakh. Students follow a path of steps, read a short rule and example, solve five generated questions with solutions and earn mastery; teachers create classes, give assignments and see progress. Styled like a squared school notebook with blue ink and a yellow highlighter, with a left sidebar.">
+<meta name="description" content="Qadam Math: free step-by-step Algebra 9 and Geometry 9. Short lessons, generated practice questions with solutions, mastery path, student and teacher accounts, classes and assignments. English, Russian, Kazakh.">
+<meta name="keywords" content="algebra 9, geometry 9, math practice, Kazakhstan grade 9, MYP mathematics, sequences, trigonometry, probability, vectors, transformations, алгебра 9, геометрия 9, математика 9 класс, алгебра 9 сынып, геометрия 9 сынып">
+<meta name="author" content="Arslan">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fridreich707-bit.github.io/qadam/">
+<meta property="og:title" content="Qadam Math"><meta property="og:description" content="Math 9, one step at a time: lessons, practice and a teacher dashboard."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Qadam Math: Algebra 9 and Geometry 9","description":"Free step-by-step lessons and practice for 9th grade algebra and geometry with mastery tracking, classes and assignments.","provider":{"@type":"Person","name":"Arslan"},"inLanguage":["en","ru","kk"],"isAccessibleForFree":true,"educationalLevel":"Grade 9"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and encouraging; a page from a good exercise book
+   IDEA a squared school notebook: blue-ink text, yellow highlighter for what matters, a margin line
+   PICTURE the course as a winding path of step nodes; practice happens on a notebook sheet
+   COLOUR squared white paper, ink blue #2747c9 leads, highlighter yellow #ffd43b accent, coral #f0553f for geometry and mistakes; night is ink-dark paper
+   TYPE Manrope 800 headings + IBM Plex Sans body
+   LAYOUT laptop: fixed left sidebar 240px + content up to 980px; phone: top bar, sidebar becomes a horizontal menu */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1324);--grid:light-dark(#e8eefc,#1a2140);--ink:light-dark(#141a33,#e9edff);--mute:light-dark(#566080,#a3acd0);--line:light-dark(#d6ddf2,#2a3359);--sur:light-dark(#f5f7ff,#151b33);--ink2:light-dark(#2747c9,#7c96ff);--hl:light-dark(#ffd43b,#ffd43b);--coral:light-dark(#e2442f,#ff7a66);--ok:light-dark(#11804f,#4fd69c);--l1:light-dark(#ffe0db,#4a2a26);--l2:light-dark(#fff3bf,#4a4114);--l3:light-dark(#9fb2ff,#3d55c7);--l4:light-dark(#2747c9,#7c96ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,"IBM Plex Sans",sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+a{color:var(--ink2)}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--bg);border-right:3px double var(--coral);padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 22px Manrope,sans-serif}
+.logo svg{width:36px;height:36px;flex:none}
+#nav{display:flex;flex-direction:column;gap:2px}
+#nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+#nav a:hover{background:var(--sur)}#nav a.on{background:var(--hl);color:#141a33}
+#nav .ic{width:22px;text-align:center;color:var(--ink2)}#nav a.on .ic{color:#141a33}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:flex-start}
+.lang button{border:0;background:var(--bg);font-weight:700;font-size:13px;min-height:36px;min-width:46px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink2);color:#fff}
+#acct{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.me{display:flex;gap:10px;align-items:center}.me small{display:block;color:var(--mute);font-size:13px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink2);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+#demo{margin:0;background:var(--hl);color:#141a33;font-size:14px;padding:6px 16px;text-align:center}
+.foot{padding:18px 24px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;z-index:20;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:3px double var(--coral);padding:8px 12px;gap:8px}
+ #nav{flex-direction:row;order:3;width:100%;overflow-x:auto}#nav a{padding:8px 10px;white-space:nowrap;flex:none}#acct{margin:0 0 0 auto;flex-direction:row;align-items:center}.me small{display:none}.me b{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn:disabled{opacity:.5}
+.btn.go{background:var(--ink2);border-color:var(--ink2);color:#fff;box-shadow:3px 3px 0 var(--ink)}.btn.lg{min-height:52px;font-size:17px;padding:0 22px}.btn.sm{min-height:36px;font-size:14px;padding:0 12px;box-shadow:2px 2px 0 var(--ink)}.btn.ghost{box-shadow:none}
+.pad{padding:clamp(20px,3.5vw,44px) clamp(16px,3.5vw,44px);max-width:1040px}.narrow{max-width:780px}
+.band{padding:clamp(20px,3.5vw,44px) 0}.wrap{max-width:1040px;padding:0 clamp(16px,3.5vw,44px)}.auth{max-width:460px}
+.mute{color:var(--mute)}.small{font-size:13px}.crumb{font-size:14px;margin:0 0 6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.row.center{justify-content:center}.center{text-align:center}
+.box{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ph{font-size:clamp(26px,3.6vw,38px)}.big{font:800 56px Manrope,sans-serif;margin:8px 0}
+</style>
+<div class="shell">
+<aside class="side">
+  <a class="logo" href="#/"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#2747c9"/><path d="M8 27h6v-6h6v-6h6V9" fill="none" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Qadam</a>
+  <nav id="nav"><a href="#/learn">Courses</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ru">РУ</button><button data-lang="kz">ҚАЗ</button></div>
+  <div id="acct"></div>
+</aside>
+<div>
+<p id="demo" hidden></p>
+<style>
+.hero{padding:clamp(24px,4vw,56px) clamp(16px,3.5vw,44px)}
+.heroin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1040px}
+@media(max-width:900px){.heroin{grid-template-columns:minmax(0,1fr)}}
+.kick{font-weight:700;color:var(--ink2);margin:0 0 8px}
+.hero h1{font-size:clamp(34px,5vw,58px)}.hero h1::after{content:"";display:block;width:120px;height:10px;background:var(--hl);margin-top:8px;border-radius:2px}
+.hero p{font-size:18px;max-width:52ch}
+.steps3{display:flex;flex-direction:column;gap:12px}
+.st3{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:14px;box-shadow:4px 4px 0 var(--ink)}
+.st3>b{font:800 28px Manrope,sans-serif;color:var(--ink2);width:34px;flex:none}.st3 h3{font-size:17px;margin:0 0 2px}.st3 p{margin:0;font-size:15px;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.course{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:20px 20px 16px;box-shadow:5px 5px 0 var(--c)}
+.course h2{font-size:28px;color:var(--c)}.course p{margin:0 0 8px}
+.cbadge{position:absolute;right:18px;top:16px;font:800 30px Manrope,sans-serif;color:var(--c);opacity:.35}
+.ring{--p:0;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--ink2) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin:10px 0}
+.ring span{width:58px;height:58px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:16px;align-items:center}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.lv::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--ink2);background:var(--bg)}
+.lv1::before{background:var(--l1);border-color:var(--coral)}.lv2::before{background:var(--l2);border-color:#c79a00}.lv3::before{background:var(--l3)}.lv4::before{background:var(--l4)}
+.ctop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ctop h1{margin:0;font-size:clamp(30px,4vw,44px)}.ctop .ring{margin:0}
+.path{margin-top:16px}
+.pu{position:relative;padding:8px 0 18px}
+.puh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--hl);color:#141a33;border-radius:12px;padding:10px 14px;margin:8px 0 12px}
+.puh h3{margin:0;font-size:18px;flex:1}.pun{font:800 22px Manrope,sans-serif}
+.puh .btn{background:#fff;color:#141a33;border-color:#141a33}
+.node{display:flex;align-items:center;gap:14px;width:min(100%,430px);text-decoration:none;color:var(--ink);padding:8px;border-radius:14px;margin:4px 0}
+.node.r{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.node:hover{background:var(--sur)}
+.dot{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 16px Manrope,sans-serif;border:3px solid var(--ink2);background:var(--bg);color:var(--ink2);box-shadow:0 4px 0 var(--ink2)}
+.n1 .dot{border-color:var(--coral);color:var(--coral);box-shadow:0 4px 0 var(--coral)}.n2 .dot{background:var(--l2)}.n3 .dot{background:var(--l3);color:#141a33}.n4 .dot{background:var(--ink2);color:var(--hl);font-size:26px}
+.nt b{display:block}.nt small{color:var(--mute)}
+@media(min-width:700px){.path{background:linear-gradient(var(--line),var(--line)) center/3px 100% no-repeat}}
+.sec{font-weight:700;color:var(--mute);font-size:14px}
+.sheet{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:20px 22px 20px 44px;position:relative;box-shadow:5px 5px 0 var(--ink2)}
+.sheet::before{content:"";position:absolute;left:28px;top:0;bottom:0;border-left:2px solid var(--coral)}
+.ideas{margin:0 0 14px;padding-left:20px}.ideas li{margin-bottom:8px}
+.exbox{background:var(--l2);color:#141a33;border-radius:10px;padding:10px 14px}.exbox p{margin:4px 0 0;font-weight:600}
+.ptop{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.pbar{flex:1;height:14px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--bg)}.pbar i{display:block;height:100%;background:var(--hl);border-right:2px solid var(--ink)}
+.pcount{font-weight:700;white-space:nowrap}
+.qcard{background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:6px 6px 0 var(--ink2)}
+.qtext{font-size:clamp(19px,2.2vw,23px);font-weight:600;margin:0 0 16px;line-height:1.45}
+.pair{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;flex-wrap:wrap}
+.qcard input:not([type=radio]){min-height:50px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);padding:0 12px;font-size:20px;width:120px}
+.qcard input.wide{width:min(100%,340px)}.qcard input:focus{outline:3px solid var(--hl)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{display:flex;gap:10px;align-items:center;padding:12px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:19px;font-weight:600}
+.opt:has(input:checked){border-color:var(--ink2);background:var(--sur)}.opt input{width:18px;height:18px;accent-color:var(--ink2)}
+.fb{margin-top:16px;padding:14px;border-radius:12px;border:2px solid}.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}.fb.no{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 8%,transparent)}.fb p{margin:6px 0 0}
+.fb.ok>b{color:var(--ok)}.fb.no>b{color:var(--coral)}
+.note{background:var(--l2);color:#141a33;border-radius:12px;padding:10px 14px}
+.form{display:flex;flex-direction:column;gap:12px}.form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.form input:not([type=radio]):not([type=checkbox]){min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.roles{border:2px solid var(--line);border-radius:10px;display:flex;gap:18px;padding:8px 12px}.roles label{flex-direction:row;align-items:center;gap:6px}
+.err{color:var(--coral);font-weight:600;margin:0;min-height:1em}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.dhead h1{margin:0}
+.pts{font:800 18px Manrope,sans-serif;background:var(--hl);color:#141a33;padding:4px 12px;border-radius:8px}
+.cbar{display:grid;grid-template-columns:120px minmax(0,1fr) 48px;gap:10px;align-items:center;padding:8px 0;color:var(--ink);text-decoration:none}.cbar span{text-align:right;font-weight:700}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.clrow{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.clrow:last-child{border:0}.clrow .btn{margin-left:auto}
+.code{font:800 15px Manrope,sans-serif;letter-spacing:.1em;color:var(--coral)}.big2{font-size:26px}
+.codebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--l2);color:#141a33;border-radius:14px;padding:8px 14px}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.box>.arow:last-child{border:0}
+.askills{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-top:4px}.askills a{color:var(--ink);text-decoration:none}
+.aside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.st{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:2px solid var(--line);white-space:nowrap}.st-done{border-color:var(--ok);color:var(--ok)}.st-overdue{border-color:var(--coral);color:var(--coral)}.st-inProgress{border-color:var(--ink2);color:var(--ink2)}
+.arow2{margin-top:12px}.arow2 .arow{border:0}.stlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin:8px 0 16px;flex-wrap:wrap}.tabs button{border:2px solid var(--ink);background:var(--bg);padding:8px 14px;font-weight:700;cursor:pointer;border-radius:10px}.tabs button[aria-pressed=true]{background:var(--hl);color:#141a33}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.chip{min-height:38px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}.chip[aria-pressed=true]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.scroll{overflow-x:auto;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+table.grid{border-collapse:collapse;width:100%;font-size:14px}table.grid th,table.grid td{padding:8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}table.grid td:first-child,table.grid th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+table.grid th{font-size:12px;color:var(--mute)}table.grid .avg td{font-weight:700;background:var(--sur)}td.n{font-variant-numeric:tabular-nums}
+.lbl{font-weight:700;font-size:14px;margin:6px 0 2px}.ck{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}.ck input{width:18px;height:18px;accent-color:var(--ink2)}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+</style>
+<main id="main"><section class="hero"><h1>Math 9, one step at a time</h1><p>Free step-by-step Algebra 9 and Geometry 9 in English, Russian and Kazakh: lessons, practice with full solutions, mastery path and a teacher dashboard with classes and assignments.</p><p>Topics: systems of nonlinear equations, inequalities in two variables, combinatorics, Newton’s binomial, arithmetic and geometric sequences, trigonometry, probability, vectors, transformations of the plane, homothety, laws of sines and cosines, area of a triangle, regular polygons, circle length and area.</p></section></main>
+<footer class="foot" id="foot">Qadam Math · made by Arslan</footer>
+</div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
