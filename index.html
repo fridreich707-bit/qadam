@@ -146,6 +146,67 @@ table.grid th{font-size:12px;color:var(--mute)}table.grid .avg td{font-weight:70
 .lbl{font-weight:700;font-size:14px;margin:6px 0 2px}.ck{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}.ck input{width:18px;height:18px;accent-color:var(--ink2)}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
 </style>
+<style>
+/* in-lesson labs */
+.lab{margin:18px 0;border:2px solid var(--ink);border-radius:14px;background:var(--bg);padding:14px;box-shadow:4px 4px 0 var(--hl)}
+.labh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.labh h3{margin:0;font-size:19px}
+.labtag{background:var(--ink2);color:#fff;font:800 12px Manrope,sans-serif;padding:4px 8px;border-radius:6px;letter-spacing:.03em}
+.labhint{margin:6px 0 12px;color:var(--mute);font-size:14px}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;align-items:start}
+@media(max-width:760px){.labgrid{grid-template-columns:minmax(0,1fr)}}
+.labfig svg{width:100%;height:auto;max-height:460px;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none}
+.labctl{display:flex;flex-direction:column;gap:12px}
+.cgrp{display:flex;flex-direction:column;gap:4px;font-size:14px}.clab{font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.clab output{font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:800}
+.cgrp input[type=range]{width:100%;accent-color:var(--ink2);min-height:30px;margin:0}
+.lseg{display:flex;flex-wrap:wrap;gap:4px}
+.lseg button{min-height:34px;padding:0 9px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:13px;cursor:pointer}
+.lseg button[aria-pressed=true]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.labctl>.btn{align-self:flex-start}
+@media(max-width:600px){.sheet{padding:16px 12px 16px 30px}.sheet::before{left:18px}.sheet .lab{margin-left:-20px;margin-right:-4px;padding:10px}.labfig svg{max-height:none}}
+.labout{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.fxrow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px;padding:4px 0;align-items:baseline}
+@media(max-width:600px){.fxrow{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fxk{font-weight:700;color:var(--mute);font-size:13px}
+.fxrow code{display:block;font:500 15px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--sur);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.fxrow code b{color:var(--ink2)}
+.fxleg{color:var(--mute);font-size:14px;margin:8px 0}
+.maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.maps span{background:var(--l2);color:#141a33;border-radius:8px;padding:3px 8px;font-size:14px;font-weight:600}
+.maps .hit1{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ink);font-size:18px}.maps .hit0{background:var(--sur);color:var(--mute);font-size:18px}
+.lab .note{margin:8px 0 0}
+.labfig svg *{vector-effect:non-scaling-stroke}
+.labfig text{fill:var(--ink);font-family:"IBM Plex Sans",sans-serif;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:var(--tw);stroke-linejoin:round}
+.labfig text.tk{fill:var(--mute);font-weight:500}
+.labfig .g0{stroke:var(--line);stroke-width:1px}.labfig .ax{stroke:var(--mute);stroke-width:1.6px}
+.labfig .f0{fill:color-mix(in srgb,var(--ink2) 18%,transparent);stroke:var(--ink2);stroke-width:2.5px;stroke-linejoin:round}
+.labfig .f1{fill:color-mix(in srgb,var(--coral) 20%,transparent);stroke:var(--coral);stroke-width:2.5px;stroke-linejoin:round}
+.labfig .f2{fill:color-mix(in srgb,var(--hl) 45%,transparent);stroke:none}
+.labfig .gd{stroke:var(--mute);stroke-width:1.4px;stroke-dasharray:5 4;fill:none}.labfig .gd.ah{fill:var(--mute);stroke-dasharray:none}
+.labfig .axl{stroke:var(--ok);stroke-width:2.5px}.labfig .axd{fill:var(--ok)}
+.labfig .d0{fill:var(--ink2)}.labfig .d1{fill:var(--coral)}.labfig .dO{fill:var(--ink)}.labfig .dok{fill:var(--ok)}.labfig .dno{fill:var(--coral)}
+.labfig .t0{fill:var(--ink2)}.labfig .t1{fill:var(--coral)}.labfig .tO{fill:var(--ink)}
+.labfig .hit{fill:transparent;cursor:grab;touch-action:none}.labfig .dragging .hit{cursor:grabbing}
+.labfig .hit:focus-visible{stroke:var(--hl);stroke-width:3px;outline:none}.labfig .hit:hover{fill:color-mix(in srgb,var(--hl) 35%,transparent)}
+.labfig .va{stroke:var(--ink2);stroke-width:3px}.labfig .va.ah{fill:var(--ink2)}.labfig .vb{stroke:var(--coral);stroke-width:3px}.labfig .vb.ah{fill:var(--coral)}
+.labfig .vr,.labfig .vr2{stroke:var(--ok);stroke-width:3.5px}.labfig .vr.ah,.labfig .vr2.ah{fill:var(--ok)}
+.labfig .da{fill:var(--ink2)}.labfig .db{fill:var(--coral)}.labfig .ta{fill:var(--ink2)}.labfig .tb{fill:var(--coral)}.labfig .tr{fill:var(--ok)}
+.labfig .arc{fill:none;stroke:var(--ink);stroke-width:2px}
+.labfig .uc{fill:none;stroke:var(--ink);stroke-width:2px}.labfig .inc{fill:none;stroke:var(--mute);stroke-width:1.4px;stroke-dasharray:5 4}
+.labfig .rad{stroke:var(--ink);stroke-width:2px}.labfig .cosl{stroke:var(--ink2);stroke-width:4px}.labfig .sinl{stroke:var(--coral);stroke-width:4px}.labfig .tanl{stroke:var(--ok);stroke-width:3px}
+.labfig .dP{fill:var(--ink)}.labfig .tc{fill:var(--ink2)}.labfig .ts{fill:var(--coral)}.labfig .tt{fill:var(--ok)}.labfig .tP{fill:var(--ink)}.labfig .ts2{fill:var(--ink);font-weight:600}
+.labfig .sect{fill:color-mix(in srgb,var(--coral) 22%,transparent);stroke:var(--coral);stroke-width:2px}
+.labfig .shade{fill:color-mix(in srgb,var(--ink2) 14%,transparent);stroke:none}
+.labfig .par{fill:none;stroke:var(--ink2);stroke-width:3px}.labfig .par.dash{stroke-dasharray:9 6}.labfig .lin{stroke:var(--coral);stroke-width:3px}
+.labfig .sb{fill:var(--line)}.labfig .sb.on{fill:color-mix(in srgb,var(--ink2) 55%,transparent)}.labfig .sb.now{fill:var(--ink2)}
+.labfig .sline{fill:none;stroke:var(--ink2);stroke-width:2.5px;stroke-linejoin:round}.labfig .sdot{fill:var(--ink2)}.labfig .sdot.now{fill:var(--hl);stroke:var(--ink);stroke-width:2px}
+.labfig .lim{stroke:var(--coral);stroke-width:2px;stroke-dasharray:7 5}.labfig .tl{fill:var(--ink);font-weight:800}
+.pas{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:10px 6px;background:var(--bg)}
+.prow{display:flex;justify-content:center;gap:3px;margin:2px 0;position:relative;min-width:max-content;padding:0 20px}
+.pr{position:absolute;left:2px;top:4px;font-size:11px;color:var(--mute)}
+.pc{min-width:27px;height:25px;padding:0 2px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:600;background:var(--sur);color:var(--mute);font-variant-numeric:tabular-nums}
+.pc.rw{background:color-mix(in srgb,var(--ink2) 16%,transparent);color:var(--ink)}.pc.par{background:var(--l2);color:#141a33;outline:2px solid #c79a00}
+.pc.now{background:var(--ink2);color:#fff;font-weight:800}
+</style>
 <main id="main"><section class="hero"><h1>Math 9, one step at a time</h1><p>Free step-by-step Algebra 9 and Geometry 9 in English, Russian and Kazakh: lessons, practice with full solutions, mastery path and a teacher dashboard with classes and assignments.</p><p>Topics: systems of nonlinear equations, inequalities in two variables, combinatorics, Newton’s binomial, arithmetic and geometric sequences, trigonometry, probability, vectors, transformations of the plane, homothety, laws of sines and cosines, area of a triangle, regular polygons, circle length and area.</p></section></main>
 <footer class="foot" id="foot">Qadam Math · made by Arslan</footer>
 </div>

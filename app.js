@@ -1,6 +1,7 @@
 import {COURSES,SK,levelFrom,m} from './content.js';
 import {UI} from './i18n.js';
 import {makeBackend} from './backend.js';
+import {hasLab,mountLab} from './labs.js';
 
 const $=s=>document.querySelector(s),main=$('#main');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,7 +51,7 @@ function pCourse(id){const c=COURSES.find(x=>x.id===id);if(!c)return pLearn();
    ${u.skills.map(s=>{const side=(k++)%2?'r':'l';return `<a class="node ${side} n${lvl(s)}" href="#/skill/${s}"><span class="dot">${lvl(s)>=4?'★':lvl(s)>=3?'✓':SK[s].sec}</span><span class="nt"><b>${esc(L(SK[s].title))}</b><small>${esc(t('lv')[lvl(s)])}</small></span></a>`}).join('')}</div>`).join('')}</div>${legend()}</section>`}
 function pSkill(id){const s=SK[id];if(!s)return pLearn();const c=COURSES.find(x=>x.id===s.course),u=c.units.find(x=>x.id===s.unit);
   return `<section class="pad narrow"><p class="crumb"><a href="#/course/${c.id}">${esc(L(c.title))}</a> / ${t('unit')} ${u.n}</p><h1><span class="sec">${s.sec}</span> ${esc(L(s.title))}</h1><p>${chip(lvl(id))}</p>
-   <div class="sheet"><h3>${t('lesson')}</h3><ol class="ideas">${L(s.ideas).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="exbox"><b>${t('example')}</b><p>${esc(L(s.ex))}</p></div></div>
+   <div class="sheet"><h3>${t('lesson')}</h3><ol class="ideas">${L(s.ideas).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${hasLab(id)?`<div class="lab" id="lab" data-skill="${id}"></div>`:''}<div class="exbox"><b>${t('example')}</b><p>${esc(L(s.ex))}</p></div></div>
    <div class="row"><a class="btn go lg" href="#/practice/${id}">${t('practice')} →</a></div></section>`}
 // ---------- practice ----------
 function startPractice(id){S.px={sid:id,qs:Array.from({length:5},()=>SK[id].gen()),i:0,res:[],state:'ask'};}
@@ -146,8 +147,9 @@ async function route(){const h=location.hash.replace(/^#\/?/,''),[path]=h.split(
     else if(pg==='dashboard')html=await pDashboard();else if(pg==='class')html=await pClass(arg);else html=await pHome();
   }catch(e){console.error(e);html=`<div class="wrap band"><p class="err">${t('errGeneric')}</p><pre class="small">${esc(e.message)}</pre></div>`}
   main.innerHTML=html;header();
+  const lb=main.querySelector('#lab');if(lb)try{mountLab(lb,lb.dataset.skill,lang)}catch(e){console.error(e);lb.remove()}
   const first=main.querySelector('#a1,input[name=ans]');if(first&&S.px?.state==='ask')first.focus({preventScroll:true});
-  document.title=(main.querySelector('h1')?.textContent||'Ornek')+' · Ornek';
+  document.title=(main.querySelector('h1')?.textContent||'Qadam')+' · Qadam';
 }
 const go=h=>{if(location.hash===h)route();else location.hash=h};
 
